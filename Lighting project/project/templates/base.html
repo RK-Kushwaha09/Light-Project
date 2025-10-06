@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LuminaLED - Premium LED Lighting Solutions{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            900: '#0a1628',
+                            800: '#0f1f3a',
+                            700: '#1a2942'
+                        },
+                        accent: {
+                            500: '#ff6b35',
+                            600: '#ff5722',
+                            700: '#e64a19'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-overlay {
+            background: linear-gradient(135deg, rgba(10, 22, 40, 0.95), rgba(15, 31, 58, 0.9));
+        }
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ff6b35' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .smooth-shadow {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-navy-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-bolt text-accent-500 text-2xl"></i>
+                    <a href="{{ url_for('index') }}" class="text-2xl font-bold tracking-tight">
+                        Lumina<span class="text-accent-500">LED</span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="{{ url_for('index') }}" class="hover:text-accent-500 transition-colors duration-200 font-medium">Home</a>
+                    <a href="{{ url_for('about') }}" class="hover:text-accent-500 transition-colors duration-200 font-medium">About</a>
+                    <a href="{{ url_for('services') }}" class="hover:text-accent-500 transition-colors duration-200 font-medium">Services</a>
+                    <a href="{{ url_for('products') }}" class="hover:text-accent-500 transition-colors duration-200 font-medium">Products</a>
+                    <a href="{{ url_for('contact') }}" class="hover:text-accent-500 transition-colors duration-200 font-medium">Contact</a>
+                </div>
+
+                <div class="hidden md:block">
+                    <a href="{{ url_for('contact') }}" class="bg-accent-500 hover:bg-accent-600 text-white px-6 py-2 rounded-full font-semibold transition-all duration-300 transform hover:scale-105">
+                        Get Quote
+                    </a>
+                </div>
+
+                <button id="mobile-menu-button" class="md:hidden text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-800">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="{{ url_for('index') }}" class="block py-2 hover:text-accent-500 transition-colors">Home</a>
+                <a href="{{ url_for('about') }}" class="block py-2 hover:text-accent-500 transition-colors">About</a>
+                <a href="{{ url_for('services') }}" class="block py-2 hover:text-accent-500 transition-colors">Services</a>
+                <a href="{{ url_for('products') }}" class="block py-2 hover:text-accent-500 transition-colors">Products</a>
+                <a href="{{ url_for('contact') }}" class="block py-2 hover:text-accent-500 transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="max-w-7xl mx-auto px-4 mt-4">
+                {% for category, message in messages %}
+                    <div class="bg-{% if category == 'error' %}red{% else %}green{% endif %}-100 border border-{% if category == 'error' %}red{% else %}green{% endif %}-400 text-{% if category == 'error' %}red{% else %}green{% endif %}-700 px-4 py-3 rounded relative mb-4" role="alert">
+                        <span class="block sm:inline">{{ message }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <footer class="bg-navy-900 text-white mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-bolt text-accent-500 text-2xl"></i>
+                        <span class="text-2xl font-bold">Lumina<span class="text-accent-500">LED</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Illuminating the future with energy-efficient LED solutions.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-accent-500 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-accent-500 transition-colors"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-accent-500 transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-accent-500 transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="{{ url_for('index') }}" class="hover:text-accent-500 transition-colors">Home</a></li>
+                        <li><a href="{{ url_for('about') }}" class="hover:text-accent-500 transition-colors">About Us</a></li>
+                        <li><a href="{{ url_for('products') }}" class="hover:text-accent-500 transition-colors">Products</a></li>
+                        <li><a href="{{ url_for('services') }}" class="hover:text-accent-500 transition-colors">Services</a></li>
+                        <li><a href="{{ url_for('contact') }}" class="hover:text-accent-500 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Products</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="{{ url_for('products', category='led-panels') }}" class="hover:text-accent-500 transition-colors">LED Panels</a></li>
+                        <li><a href="{{ url_for('products', category='bulbs-spots') }}" class="hover:text-accent-500 transition-colors">Bulbs & Spots</a></li>
+                        <li><a href="{{ url_for('products', category='cylinders-track') }}" class="hover:text-accent-500 transition-colors">Cylinders & Track</a></li>
+                        <li><a href="{{ url_for('products', category='flood-street') }}" class="hover:text-accent-500 transition-colors">Flood & Street</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to get updates on new products and offers.</p>
+                    <form id="newsletter-form" class="flex flex-col space-y-2">
+                        <input type="email" id="newsletter-email" placeholder="Your email" required class="px-4 py-2 rounded bg-navy-800 text-white border border-navy-700 focus:outline-none focus:border-accent-500">
+                        <button type="submit" class="bg-accent-500 hover:bg-accent-600 text-white px-4 py-2 rounded font-semibold transition-colors">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-navy-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 LuminaLED. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/1234567890" target="_blank" class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all transform hover:scale-110 z-40">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <script>
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        document.getElementById('newsletter-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('newsletter-email').value;
+
+            try {
+                const response = await fetch('/api/newsletter/subscribe', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: email })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert(data.message);
+                    document.getElementById('newsletter-email').value = '';
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                alert('An error occurred. Please try again.');
+            }
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

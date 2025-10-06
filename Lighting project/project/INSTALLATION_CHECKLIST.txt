@@ -1,0 +1,252 @@
+========================================
+LUMINALED - INSTALLATION CHECKLIST
+========================================
+
+Use this checklist to verify your installation.
+
+========================================
+PRE-INSTALLATION
+========================================
+
+□ Python 3.8 or higher installed
+  Check: python3 --version (or python --version)
+
+□ pip package manager available
+  Check: python3 -m pip --version
+
+□ Internet connection (for downloading dependencies)
+
+========================================
+INSTALLATION STEPS
+========================================
+
+□ Step 1: Navigate to project directory
+  cd /path/to/luminaled-project
+
+□ Step 2: Install dependencies
+  python3 -m pip install -r requirements.txt
+  (or: python -m pip install -r requirements.txt on Windows)
+
+□ Step 3: Verify Flask installation
+  python3 -c "import flask; print(flask.__version__)"
+  Should output: 3.0.0 or similar
+
+========================================
+RUNNING THE APPLICATION
+========================================
+
+□ Method 1: Using run script
+  Linux/Mac: ./run.sh
+  Windows: run.bat
+
+□ Method 2: Direct Python
+  python3 app.py
+  (or: python app.py on Windows)
+
+□ Server starts successfully
+  Look for: "Running on http://127.0.0.1:5000"
+
+========================================
+VERIFICATION
+========================================
+
+□ Open browser to http://127.0.0.1:5000
+  Should see homepage with hero banner
+
+□ Navigation works
+  Click: About, Services, Products, Contact
+
+□ Products page loads
+  Should see category filters
+
+□ Admin login accessible
+  URL: http://127.0.0.1:5000/admin/login
+
+□ Admin login works
+  Username: admin
+  Password: admin123
+
+□ Admin dashboard displays
+  Should show statistics cards
+
+□ Database created
+  File: led_lighting.db exists in project folder
+
+========================================
+FEATURE VERIFICATION
+========================================
+
+PUBLIC WEBSITE:
+□ Hero carousel auto-rotates
+□ Category cards clickable
+□ Products display with images
+□ FAQ accordion opens/closes
+□ Newsletter form submits
+□ Contact form displays
+□ Mobile menu works (resize browser)
+□ WhatsApp button visible (bottom-right)
+
+ADMIN PANEL:
+□ Can view products list
+□ Can add new product
+□ Can edit existing product
+□ Can delete product
+□ Can view blog posts
+□ Can add new blog post
+□ Can edit blog post
+□ Can delete blog post
+□ Logout works
+
+========================================
+TROUBLESHOOTING
+========================================
+
+PROBLEM: Module not found error
+SOLUTION: Run: python3 -m pip install Flask Flask-SQLAlchemy
+
+PROBLEM: Port 5000 already in use
+SOLUTION: Edit app.py, change last line to:
+  app.run(debug=True, port=5001)
+
+PROBLEM: Database locked
+SOLUTION:
+  1. Stop server (Ctrl+C)
+  2. Delete led_lighting.db
+  3. Restart server
+
+PROBLEM: Permission denied on run.sh
+SOLUTION: chmod +x run.sh
+
+PROBLEM: Templates not found
+SOLUTION: Ensure you're running from project root directory
+
+PROBLEM: Static files 404
+SOLUTION: Flask creates static/ automatically, refresh page
+
+========================================
+FIRST TIME SETUP
+========================================
+
+After successful installation:
+
+□ Login to admin panel
+□ Add 3-5 products with:
+  - Product names
+  - Category selection
+  - Prices
+  - Descriptions
+  - Images from Pexels
+  - Specifications (JSON)
+  - Features (JSON)
+
+□ Mark 2-3 products as "Featured"
+
+□ Update contact information:
+  - Edit templates/contact.html
+  - Update address, phone, email
+
+□ Change WhatsApp number:
+  - Edit templates/base.html
+  - Find: https://wa.me/1234567890
+  - Replace with your number
+
+□ Test newsletter signup
+
+□ Review and customize:
+  - About page content
+  - Services page offerings
+  - FAQ questions/answers
+
+========================================
+PRODUCTION READINESS
+========================================
+
+Before going live:
+
+□ Change SECRET_KEY in app.py
+□ Update admin username/password
+□ Switch to production database (PostgreSQL/MySQL)
+□ Set debug=False in app.py
+□ Set up HTTPS/SSL certificate
+□ Configure domain name
+□ Set up backups
+□ Add analytics tracking
+□ Test on mobile devices
+□ Test all forms
+□ Verify all links
+□ Check page load speeds
+□ Review security settings
+
+========================================
+RECOMMENDED NEXT STEPS
+========================================
+
+□ Add real product data (10-20 products)
+□ Create 3-5 blog posts
+□ Add more testimonials (database ready)
+□ Customize color scheme if needed
+□ Add your company logo
+□ Set up email notifications
+□ Configure contact form delivery
+□ Add Google Maps with real location
+□ Test with different browsers
+□ Get feedback from team
+
+========================================
+FILE STRUCTURE CHECK
+========================================
+
+Verify these files exist:
+
+□ app.py (main application)
+□ requirements.txt
+□ README.md
+□ QUICKSTART.md
+□ run.sh / run.bat
+□ templates/base.html
+□ templates/index.html
+□ templates/products.html
+□ templates/product_detail.html
+□ templates/about.html
+□ templates/services.html
+□ templates/contact.html
+□ templates/admin/login.html
+□ templates/admin/dashboard.html
+□ templates/admin/products.html
+□ templates/admin/product_form.html
+□ templates/admin/blog.html
+□ templates/admin/blog_form.html
+
+========================================
+SUPPORT RESOURCES
+========================================
+
+□ Read README.md for full documentation
+□ Read QUICKSTART.md for quick setup
+□ Check PROJECT_SUMMARY.txt for overview
+□ Flask docs: https://flask.palletsprojects.com/
+□ Tailwind docs: https://tailwindcss.com/
+□ Pexels images: https://www.pexels.com/
+
+========================================
+SUCCESS CRITERIA
+========================================
+
+Your installation is successful if:
+
+✓ Server starts without errors
+✓ Homepage loads with all sections
+✓ Products page shows categories
+✓ Admin panel is accessible
+✓ Can add/edit products via admin
+✓ All navigation links work
+✓ Mobile responsive design works
+✓ No console errors in browser
+✓ Database file created successfully
+
+========================================
+
+If all checks pass: CONGRATULATIONS!
+Your LuminaLED website is ready to use!
+
+========================================

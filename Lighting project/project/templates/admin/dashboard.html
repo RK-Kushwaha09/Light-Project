@@ -1,0 +1,103 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Dashboard - Admin Panel{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white p-6 rounded-lg shadow">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-600 text-sm font-semibold uppercase mb-1">Products</p>
+                <p class="text-3xl font-bold text-navy-900">{{ products_count }}</p>
+            </div>
+            <div class="w-12 h-12 bg-accent-500 rounded-full flex items-center justify-center">
+                <i class="fas fa-box text-white text-xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-600 text-sm font-semibold uppercase mb-1">Categories</p>
+                <p class="text-3xl font-bold text-navy-900">{{ categories_count }}</p>
+            </div>
+            <div class="w-12 h-12 bg-accent-500 rounded-full flex items-center justify-center">
+                <i class="fas fa-tags text-white text-xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-600 text-sm font-semibold uppercase mb-1">Blog Posts</p>
+                <p class="text-3xl font-bold text-navy-900">{{ blog_posts_count }}</p>
+            </div>
+            <div class="w-12 h-12 bg-accent-500 rounded-full flex items-center justify-center">
+                <i class="fas fa-blog text-white text-xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-600 text-sm font-semibold uppercase mb-1">Subscribers</p>
+                <p class="text-3xl font-bold text-navy-900">{{ subscribers_count }}</p>
+            </div>
+            <div class="w-12 h-12 bg-accent-500 rounded-full flex items-center justify-center">
+                <i class="fas fa-envelope text-white text-xl"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white p-6 rounded-lg shadow">
+        <h2 class="text-xl font-bold text-navy-900 mb-4">Quick Actions</h2>
+        <div class="space-y-3">
+            <a href="{{ url_for('admin_products_add') }}" class="block w-full bg-accent-500 hover:bg-accent-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors text-center">
+                <i class="fas fa-plus mr-2"></i> Add New Product
+            </a>
+            <a href="{{ url_for('admin_blog_add') }}" class="block w-full bg-accent-500 hover:bg-accent-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors text-center">
+                <i class="fas fa-plus mr-2"></i> Add New Blog Post
+            </a>
+            <a href="{{ url_for('index') }}" target="_blank" class="block w-full bg-navy-900 hover:bg-navy-800 text-white px-6 py-3 rounded-lg font-semibold transition-colors text-center">
+                <i class="fas fa-eye mr-2"></i> View Website
+            </a>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow">
+        <h2 class="text-xl font-bold text-navy-900 mb-4">Recent Activity</h2>
+        <div class="space-y-3">
+            <div class="flex items-center space-x-3 text-gray-600">
+                <i class="fas fa-check-circle text-green-500"></i>
+                <span>System ready and operational</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-600">
+                <i class="fas fa-database text-blue-500"></i>
+                <span>Database connected</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-600">
+                <i class="fas fa-shield-alt text-green-500"></i>
+                <span>All systems secure</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-6 bg-white p-6 rounded-lg shadow">
+    <h2 class="text-xl font-bold text-navy-900 mb-4">Getting Started</h2>
+    <div class="prose max-w-none">
+        <ul class="space-y-2 text-gray-600">
+            <li><strong>Add Products:</strong> Navigate to Products section to add and manage your LED lighting products</li>
+            <li><strong>Write Blog Posts:</strong> Share updates and articles through the Blog section</li>
+            <li><strong>Manage Content:</strong> Edit product details, categories, and features at any time</li>
+            <li><strong>View Analytics:</strong> Monitor subscriber counts and content performance</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
